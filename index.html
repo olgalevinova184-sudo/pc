@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le passé composé – Quiz</title>
+<style>
+  :root{
+    --pink:#ff6fae;
+    --pink-soft:#ffc2dd;
+    --pink-deep:#d6337f;
+    --gold:#ffd27a;
+    --glass:rgba(255,236,246,.68);
+    --glass-border:rgba(255,255,255,.75);
+    --text:#4a1235;
+    --ok:#2fbf84;
+    --bad:#e0264f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#2a0f20;color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+
+  /* ---------- ВИДЕО-СЛОИ ---------- */
+  .bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;background:#2a0f20}
+  #videoWelcome{z-index:1}
+  #videoSuccess,#videoOops{z-index:2;opacity:0;visibility:hidden;pointer-events:none}
+  #videoSuccess.show,#videoOops.show{opacity:1;visibility:visible}
+
+  /* ---------- ЛЕТАЮЩИЕ КОРОНЫ И БАНТИКИ ---------- */
+  #floaters{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .floater{position:absolute;bottom:-70px;opacity:0;will-change:transform,opacity;
+    filter:drop-shadow(0 4px 8px rgba(214,51,127,.35));animation:floatUp linear infinite}
+  .floater svg{width:100%;height:100%;display:block}
+  @keyframes floatUp{
+    0%{transform:translate3d(0,0,0) rotate(var(--r0));opacity:0}
+    10%{opacity:.9}
+    50%{transform:translate3d(var(--dx),-55vh,0) rotate(calc(var(--r0) * -1))}
+    90%{opacity:.9}
+    100%{transform:translate3d(calc(var(--dx) * -1),-115vh,0) rotate(var(--r0));opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){ #floaters{display:none} }
+
+  /* ---------- ИНТЕРФЕЙС ---------- */
+  #ui{position:fixed;inset:0;z-index:10;pointer-events:none}
+  #ui > *{pointer-events:auto}
+
+  .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));
+    pointer-events:none}
+  .topbar > *{pointer-events:auto}
+  .glass{background:var(--glass);border:1.5px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:0 8px 28px rgba(160,30,90,.28),0 0 0 3px rgba(255,160,205,.25)}
+  .title-wrap{border-radius:999px;padding:0}
+  .title{padding:10px 20px;font-weight:800;letter-spacing:.05em;font-size:clamp(14px,1.6vw,20px);
+    background-image:linear-gradient(90deg,var(--pink-deep),#ff4f9a 60%,#e8a13a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .scorepill{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-weight:800;
+    font-size:clamp(14px,1.5vw,19px);color:var(--pink-deep);max-width:46vw}
+  .scorepill .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14ch}
+  .scorepill .st{color:#ffb300;text-shadow:0 0 10px rgba(255,190,60,.8);white-space:nowrap}
+  .btn-restart{cursor:pointer;color:var(--pink-deep);font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;
+    transition:transform .15s,box-shadow .2s}
+  .btn-restart:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(255,111,174,.8)}
+
+  /* Панель вопросов — строго левый нижний угол */
+  .panel{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
+    width:clamp(320px,36vw,640px);border-radius:26px;padding:clamp(16px,2vw,28px);padding-top:clamp(30px,3vw,40px)}
+  .avatar{position:absolute;top:calc(-1 * clamp(30px,3.2vw,44px));right:clamp(14px,2vw,26px);
+    width:clamp(62px,6.4vw,88px);height:clamp(62px,6.4vw,88px);border-radius:50%;
+    border:3px solid #fff;box-shadow:0 6px 18px rgba(214,51,127,.5),0 0 0 4px var(--pink);
+    background:#ffd9ea url("data:image/jpeg;base64,/9j//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgICAkICQsLCwsLCw0MDQ0NDQ0NDQ0NDQ0ODg4REREODg4NDQ4OEBARERITEhERERETExQUFBgYFxccHB0iIin/xAClAAABBQEBAAAAAAAAAAAAAAAFBgQCAQMABwEAAwEBAQEAAAAAAAAAAAAAAAECAwQFBhAAAgEDAQUFAwoEBgICAwEAAQIDABEEIVFBMQUScRMiMmEGgZFyUqGxYkIUI8HR8DNzNOFDghUk8VNjg5IWsqLCEQACAgEDAQYGAQQCAwEAAAAAAQIRAzESIUEygVFhIgRxsaFC8BORweHxFFJiQ9Ejgv/AABEIANwA3AMBEgACEgADEgD/2gAMAwEAAhEDEQA/AKFVXDIb0PYQ+phN5E7ajKQ0adtICRvRDYi+TjnZItSOmRj/ANRaAJeqB6oXIrqALAxb+cOysXmTvl13WpCtWADuqveqEACYn/mv21CZx3zj1NICQG+SbxGqn1jYUAAmDO+eMcayKM1gN5AHaTTGIQoow7wiTpbp0HVY9N9l+F6WK4ow+XfgZpS0eO0Zye4Xi8ov3bsdLId4oNK4CzK+WI8UaPJ2aWPupVaGQMwlfwiMKbMJdwYfTurM02mpG8DUQyuWZOPPLEFaUR694ikoy2v1A7KgqqLIUrGgpuMiEaGWP/7r+9QU0aE2hyONQVgdQbjaNRUjooVj8cKgrXFSBYGD8a5uNACYMjVGmAgJVGgAAnVUgADaLieyuh4nsNADQIDN/de6pEf8r3VaBE9Q6hlPKK5PKKlgykCM8rgnbVZXBe0UIEDBka6qAQF11SAAVXUAAFGuNIAAbtxqDnxVotCUJjZpeo1M1aKNUT1G8wsiaW1qWR5U7alKhjeiF4Dd/wC4x/6q1cn8/H/qrTAl6oJaoXFcKQDAYHEXvw/vp6fNUKNOyyrJLtXUAACUnA75/lGuyDaZ+00mAASxsF+YZEWKjhGmbpBIJA0Juba7qUPLo4uVwYmZkLApyJQC2RdeiBwU8HABiLszHdYb6aKiiJukRN2Mp8X/APH+Tfj0gw8uSLMHevIgf8kBfChJPR4tCeNAJeb8r5ZLO3LciUxuGV8OaJZ8OYXt0tqCFtqrW6qEiiXIk9CwsuGTHyT3XXDntFNGb6iOXZvJRrr2ikDyP2k5PDaCSUoiN3sQyGde4Ki5SMqrRtGz8EY3trxqkITV0UPucZgmGVy3DE7yz5sMWNGrAKzRwfmu5OvdxkgueFxSay+bRYqtk4WIhaZJI5J52dmdJCS6KFZFjRidemzMNCaZCZJo48B7lsuVk85wxhZE3+28pxxDkZE7FVnDs/eygNYHvS3TEp16RekIvtLlyQSY0kWM+O7pLJCEaFWeMAIS8bBz0hRpe2gqwMgDKco5bK+VjfhstgY8k4/MmlYx9/E5Fh3Y7gQs9oh1Et1HjV4PtNhIYI5sRooom6wiOciDrtpJJBKAzEPaTSS5YUDC6AT2Rhc85CIXyEmxRLcIC6nVQCVZVZuk2INjxUg0s4sLAzoAglbnST5ZyMiaNvw2TAzxiHq7luqQogHevbQ2AFKihqQqAvL/AGpaOyZadQ/8iaMO0eU/QaTvM8MYEidDO0Uyhoy6FHUlQTFKp4SLcXtoQdDWTiaG6mYHpkOTDkoJInDqd427COIPoa8uwc6fAlEkJ4+ZD5WGz9t4rBqjVo6rswi6PVaZYGdFnwiWPsZTxQ7D+h31kOqNxWPqsUgGBdXSAaBG0PmPZUoPN7jSYygQGf8AuvdUpBbKHZVIEZ9RvtBZfKK5fKKTExoaMsn7vbXZP3e2jqCBgyNdVAQBddSAYFVdIAAgas0AADN/NVv5qpAhMGTqloA0QIyyPKnbV5QsqdtJgw8AGkp/Pxv6qVnKfz8b+qv10IaJlqhS1Qva6kMoCJ81RJ8QpAAE6hegAATUphXILTN0RK/VIdiDjb1PAUE58WeWSFb9KeOW28nyp+tImLtgVJcATn/Psjm0zxRySDFWRmjjc36V4C/rYcOAoBkt+HBuNdnrsrdII8nNImbGssjRKQAT6/4UNkneQ8B2CrSLSSIZFtnd40jiinLeWT5cmiG9juNqVGc8lAnybY8TY/TmcP4TuHe53aaLWw9k8si7EL6b6Wx6kfv/AD8RW9Uaf6zf5/cFMAtiNL8COBouvKJsRGWTxr9IrUy/cpM5zo/Q4r8/9gmNXZtKKK0MQBPHhWwjmLaozRXiIkRmilXVWUlW7QRrTefL6rj+PdTAkTYWyOZtzfG/C50vTJ1xsmYV6mHdhwqSgalfGR1DUb70mhJc68aaED5EbBZIXMUw6XHDYw3Mp4FTuYcauWaWaBIrgiIlowfMt/MqtxCnj08L60MECY2E+X5z8vnEq36fLKm6239jtoZjS96v2l0IP3l3is2XLg2REXZ6/DIssauhurC4PpSb9m8rwtisb9PjjO1T+3A1gJvk6Rx5QqxVCmAgHOP5j2GpY3mPZSYMaBAiQf8AKHYanIP+WOw1S0BaEdR9Qko8Iqe4VLGMBvkDRe2uyeC9tJB1Bh0IWqQqgJAq1XQAARrqAACq6gAAaSeark81UgWgmDJIrHgCfdSrsq7lHwoZNl2KhKzY2RMqdMbHWlQZY14uo99ArG2KhKf7NmSSxPZVCOrG51sDSlOdjr9+/ZTRNiasqhx0U0/3KAcAzVRG4VlbUOGiF760ybmo+6g99WZbmRZrtRrkOuNC8jcFBPwpOe0Gc74ITgZ5BGANm+rm6Rkm5SJhyzRrbExhSOXFDyatIXypff5F+FqTcnMHSKVl4GVYl+RGP3qVqa7eSn2TFydCM5yxfMaIa9J1+UeNWqd/zJ2Otzf411YuI2S5bcZx5eZ0jSEd2X88Q5yTkqyFSwuTxOylvyPHAS9qyy5WzlkzfDhSOyEQriYSQIAqgUWRaTk2SNRSLGzQjZTtgLUwABO5eKrA6U9zMnHgUmWRUHrx9w3006KUWyZKxSnGOp5bzTBaF3Cjh4h6rt91FOa83xJ/BBE8rqfCw+kdNtVO8V1Y5kRjXU4cuMqeTdorEOx43pzkxMrEtG0V9QCDp8a60QmjhaNZxfhQxJq2BGh4VoIwG0TjkN/X6/8AGsbW7NtJooExD7pbq72PVh5l+cNvbUI2YWPwP7+tTrwyWaV1QRFDgZHQ0eRH9w9VvsnR1/Wr5cI5WtorNoy8A32l2NtG+sJoWQ68YYj0qN1kVXHBgCKD8kmZoHgfzwMUPZuPwojyiIvkqSplz5Qp8XznsqsM/me6rYSIiEQXJ/eDsNTk/vh2GqRK0Jeo3qEtwqb7qYCGxpk8F7a7I4L201qJah0DoVVCqAgCVVSAAKNdTEAEasigAAZyeark81aLQS0EwZMyyNxYn31l361hZBtRVk9TWRm2Cqskmh2ad3es+8kPAU9wqCgs17o7agO9NO0LgKYck+gjfVxxPI6qTxIFMlsYR5YC55L0zxKT4caEyf624U35on4rmMqfc6u8lb5sUeir77XqsYQ0DJ0Ceolc2QxQQx77GRu1jTPmEomdpNzN0p8lf0reKsuKo5puiMnLI408MM5kkNhYdpqsKKBpS8w6gtgFJ0v60Si5KkOUnVIcJxjK2LHCLdvoL/l/tFhxxgKrn4ChGPPy9yFSKL6B9ZrkliZo4zO6Odfn+SIyx+R6HgcyizY+pLixsQd1A8CaOI2VQt9m+uaUdo5X1OqMtwQroKeSS6msfOhPpUDKGxEZXL2nlZp5D03PA3Nv0onkrctuAuT2Ct4ypER5OWWPczaQIEmNhI3cxqLDxObfSx3+lJ/m2LOYcfIy3lix8iKV8eOJOrp6T+X1gkAl+LMdQK09UjshFRox9EPD6HnZZynZjn81xso9LakG191j60y5RymPK62yT3cXcyt18ChQeEjb1N4QN9YxxyXJ0OdHRlzY5ccfQ41i4sbeBvLZhsolhco6ImkYPr5b6aVHKM8mWzThm2LBSsFdK7tPStZ4hG5Fa2ZwlZz0azgkdGe6uQQLi3upqR6tVNWVZmhUEFnjiI6SxI4cBf8AahZYD5xrNwtGtGqntMLF7ynnitkAyizMAjEDzAaAt9obaQ0OQ0bhlBFjx31xSxOHK0Oxx4PQhlU+KOGM2mj3vDdWe6m4tSf9nM85cYPEiwfaNLA/vXLqiH6ZV5ndVMtPfGwpL/eA+lRn0yx2VqtAWhk+0D1CvG1RHlFIBiMsgeEdoq8jyjtFHUFqPoHQyrqYEAdXUAAF1VAABRqjQADoav5q5z4qpAiWDNfw6DZWcPtJyvEBSPlySMGYGSR+ouQfNqGrls5v15Jay+iOihNrxNemNQTddKcx+1zzLIn4KJIzG3T3a69W7WwFvdXTZyvA/GwoOCGPBNkqDFj5DX/9Lj61ArJfan2glGl0+TGg+u9dG9XVmawef5/I9NeCKi/t+rDEXIeaSajFZflsifR1XoK3Mef5Hmyph6Bgv/6gVrZn+pfn+Q/Zj/5fRjSitEkHpeUZXLlE2R3SC/SoWTqYsRppbd20nsnmDYOGBM5lmN2Znkva/AXLE8NlW7FGHgVjnGUuHp5MveooTPOmWJZY1bpVzfIn3t/64/q9KTHMJp+Zyks46F1sukaD1P8ABNa4tTbGtpnl0MMktwIklWWQtbpRB0ou4AUzyXVfAn8f91skaQXUxcrMckq4RiZWJYLexN6ngEfiUU8HPSffVbVwGTst+At7dpfEPbv/AOiXjx/LFHNyJMblGJmHvZDPKBIUOiIyEqAOGrbzSz5Tg5AxjjnIkMD8YSFZduhYEj3Gk2cMszK2tJHrx9ovz/ImPZ98psxkjjdcckflOxZkvvRmALEcW9K9SxcGDHW0aAaeY6sffWufY4vxOJzbOP2rmpeR6ixKJtiD8l1biBUwrjr6RoBrSJsDVIHnFWbvFOnUrLft0qcEvjsa0UqJMHGzSRtl4y5eJFjSdIjht0dKi62FuJvxHEcKdllA1rolnv8AP7HMcsPapW/z5nZETq8lxIzcgtbbwFvsjSiWRKDe1avKzIxXtkdVqgJmxR9BAFqyyX6r1onYI5nBJFzYguZQXksPnCieV3azL3jBQTxO2unG6Iim0edmhZrNpPliaZbuyjWx40W5sIcKGMoQTKnUtgRqeNzvI3+tdFkY4OT5OFrk0zZYxjwJ0yJci/DbTRB1XremaM5bizGHI9DDcL9hpkRasjVM3MWhVco5m2JJ03KB/CWI6gL0l0ZlI1Iriyw4vwOx00d+HJTp9eDhjdrk91fqMkEhIIkjBDKbqdtjSZ5JnSFExJCeuI9Xo6OoKsNhHA24ivPxzUk/IvYlNtdeO9Hp5IuLXmJSbgl1XyF6PKKihugoBiAqfyDtFdP/AC/eKFqJajeg3oY11UBmB1dQADoquNACHRE1xoAYDWTzVcg8VUgJYM2j5fHjqOqFVJ1BI8wvxptHzps+WOPuzwCKF1tXLdirbZrXkVe6kElRTZQAOqw4babc6BxBF3Lk3v1HYRspvjkhNu7EaNJBGWD8O7RXDdGlxvpM42fMsg7xiwJ1vVxe5BHgyKYaychMWJpG4DT4005nGcrClVPMV6lPqNRTouOoromXKYl+bScqhUSS95JIdRGWsNdoFyB20icuO+J1eIuJpFkJ4k6EX304xZ0Rfr7kKco0c809nnbG+bzN8jwoAiblUWUdg/U0OVeqrhjrU0sxyZW9CNtmRrZ4yFvVEKXJkzSUeCET9Do3zWB+BvWdXJXFrxTGTje2cH4ST+pB77ymWJ8eN1IIZVYH0IvSI9kuZF4WxmveLVTu6GNrE+jHTtrxJqpNebOz3OLncj67G1OEWuqXyPL9j7r07G/h9F4nqSyLQmMs1rVwFVR6kkRusd5MObI94ZAI+khltr1bRQHmfOMyCdIJEONG3+bZ5E/1NGrN8FoRvDGmtUNOjOeX9f2Sl8FaHsOE2Meqac3YhuliBw4AbBtrGHG5bkI7tkZ2cy3v+FxZEj6twOTlCOMA/wACszsWKKWo6bOSXu88nUMdfGMv6Me5WbDGhbvEsBrqKTWPgCXMUuoCK3UIg5dVtw6nIHWdtgovurj2s3nS0OvsmUY5Grm+7mvqHWDMgbWxF9ac5Di1c9AabzLQDSLTTOy0x42d2so4/wAbapFwg5PgbZjkmoK2I32ncBooxxN2P1UNizlyubwTzFEQSp5x1IiqdCy7xvIrr9stWbRjshRxe9fZXxOWWT9mS3obc7x8uCHBE0rSBYejpP8AlPfqKfAjXfYjdSh9pWQ4yAiEGSGExi3UWBkZuuMr5elbq3X4tfWqjXQyjaa7yJppKzWfKoQ8K6X21p5RVyfJOpEVwVoZlCQ3pTzDKdRD8Dxp2SxalxGPSbA7DalA+CPw8jpqFdB8auznc6kRWh1KFx7xR4QDcygZfuYEHX8og2v6085Ny84mKkjm8k9nPoo8o+FRHT/9SHGW5uuhr5/9YicdsRbRfy1q4x+WvZUjYxoub+V7xXTfyz2ipWofcN6A9DGqqgMx0XVUCGBRqjTAAKNcaAABs58VVJ5qoESwZliQR8vACeKQ+Z9noK3VlBHDjXJzI0rg6qUfiZ7rHObBJkpD0i+rXNVNmtjhAdAWIrI0VMuyG6ExkiTGl6ZE6RfRtxpTZCQZ8BVra8DvBqVwVRRNkMOQSRj0FBsbvMObunOl/C24j96ACgsY895C0nU+Kq/nMokQ6ANfSQbPWinOM0Y+Owvqy/Af41op1T8DPXgmULLsQP8AsbYvdyylbaMRfzod6nfqCO2g0nMMgQpEXJRGYoD90N5lH2Sdbba6lk3FxgmcjxUZzyNIc5hgs0cY4Hwt85dxoUZCWB93uNNFUJ8k2NmW1OHIvrvq0yImMo0ayCPKYJXSd0eRCAAnSelTIPEvWdgK3HrTzkeREglx5SqDxzdbN0ghYyCg2sfu+tOdOkxSV0TitcroOPpsVPI/aRMi0U5Ecw0IOgY+nrtFebTzd/M8vSE626rLwHZXJm9u1yjv6Ho+390pOpcM8m+We/yf8iMWOo4GvJeTe1WRy8hJ7zxdvjXsO/sNeNbj4npZfbqenDPqYZEueH8eTwcHu5Y+Jcr5HpbrzOQBArdI4a6dtb4ntFhZcXXFIp01HBh2g8K4v2OiZY5Q1R9BKcLtRS7kckMkcitMlj4X4VbubseNM8vmge4U3qW7BI2lLcZtmedkrGDrQSQNISTrTih6CbIYl/aGd5IlvoC/D3Gu5+n5A9GFdft1yHt9e44PeN7V8Q92vR3iSreJRxO2uwiTPONIJahKPv5kjMju/QgjjDEnoQcFXYBRbAMT6Np0i/x/6qJMykawi6V2bRAMsZBPp9ZovHiNkp1qPNI30aVomZt06MWjVK0Bl8NOsvGaGNjwF7Vo+Qg+TJOhzVIOcryYziypL5Gs7bfDwUfKOlAI7iJRu6S/vvXLmi93HgdElbOzBJbeTkg6Xceq9+JYsdhYDoUWG61AeTZXe46KTqmnuNc2DhP4sfZm0d2XlontQXkegRH8teyqh/lp2UwYxI0l/kk+q1KX+3b5S1P3LvF967yn2WH2vuGtUK0AgCVVSAAKNcaBgBE1xoAAGz+aufzVSBEsDEcxhjlH/GcsGFrjS96zTWVL7R9dc7hNrX5GzNk4oVBLmskc5EkqdJYm/QNFNvStMu4YWH3iKxjHaU2OXIAyPGvGe6lBuR2ii6CDHBD2va5P6Ci6Oecm2JRZ0RXAmOYPHiWZ7ykai+i3+s0H9oMuQyBUW/Vw32Fbr1DwowfpFmYn+Y58+UzFr2Pw/wCqc48cLAiUhm423CtoQG7MZ5GJUJZ4nc8NNtG8uAC5F7VsmomKOaUXI3kAygGg1/SpSWW9bWKKMaoG6G8lQJ62q4lJUjOehLe5k21HuBqN+J9LUlqMcuUvgK+H8KM6luqhEFdCNT6b0xWQaOPAoPZtevJkU8Cn/wDoVt7NRMmRIxHBVHxN/wBK5vddlC9y+EdXsn6n+eJXso05d39RY/hmjPDSjsahlF64rJPRKQF6DReSEBSa0ITILa4EHz1OqB/TX4UUzoO9RxtBFdWF1JEQdOzg9wrg+81nG0zzqM8KIryuYozx2bo8y/eFq72SpbkeZHoX+umyMOQUZgPT6qa+Vwdx0NZuOheqKUqtEaMNYGe0UAUbi300Jj8DFduorKceTR8o2hL0ma9LoJ5uR+JRgdgPwoe7W19xqI8MpFz5RLZKK7xWHFQR7qbqxif0oepeoo9km6DnJMrupuluB40wjs7h0NnG7bXPlj1NJaHVgl0ZjF9Uez401kVTroCCN6ngw9NuyhXs9P8A7jiGG/TPB4o78fVOw/XXKpWRN7J+R3NUVH1w8xUvrhuftJWKOTgSXFvHHpsN9ar/AMke/wCRKleSPf8AIn7H3Dcaxy7huK4VuBkSVXUhlAdVUAAHGuNAgAayeaqk81WhIlgzKCN5Z41RSzFhYDfRfkvSmdc/Mbpv84i1DM8z9NxZqbYopzp/nBHKk7nqY8ULaeo3Uz551RQS7epvpNRIlO1EhI0yLa5V0ETzXnco61TidCe3cKTGTqyn7TH3irx471N4aGE8m3gwlyFcfKSSPu2FzYlnJ111LHtOgGwUnu+7uFiOLG3wqapmyjcl8Ct25HO5bYv4scTZixuwjNt16CAM5sNSacYM30FKaTOXmTCEmezDpAJ9Tqa0x4FiN21/jdUKAOVmzy2EY0D2WR9SDR+SJXXQW9BqffT4RkQ9zNxPhLcaeyQlTwrVyM0zFRo1aGT66DQVNltWiJTMpc8FNGR2VICrER5FbTaC4cWF9nbRDl+L3zqPnH6uJqWyJsqKNscLYpOSQGNSTxJuTtNHsHlzqtla/wBY99c2V2yJOzqwR2r4m0YUKGBbotcqtA3T5lFtR9R9RWLGaoSJzp+S1asplRxwO4b/AH7KSDQp6ByxOyQeHWnc2JktuTZxNakpmLVl0wJy3AByMpx5TEq+ha5+mlXy/CaHDkZwLu2oHCw4V6Ht+bNPbRqNnDONGmTU8j5ry2SORmRTa9yNnqK9Nm5ekj+JePG2tqpx5NnE4ZpnS0jxgPwD3BHAmvWuYezWHNjxySIxsx8psADx1GvuNc7ib7Uce7xOh40+h5cviFm+O40um9ion/lTSJvsfELVyNUdTgjO7K/V4CEZOn1H0ilXN7G8xT+TNHJ6G6n9RXKdH60SweOSEeCFNwaWmB7DZOQvVlTjGZiQqrH3l7by3Ui67rXNYPk32CToccbZH2c5g8c69Fi99Fv0lvQNt2A8adSew/MsM95iZEOUV17tSY5m+SrXVjvsGvXl+4j1O+eK1yd3t8nQ5YxnDlP5noTTJPhNLGbdUo60IsVbeCOINI/F5k2RHGzAxzxt3WSjAqSV4MynW429teRi5yLv+RpseLJXTp/B6WXsPuM9znBfUVakEAisoD1IDw2jZXQBzlG9VQAgOrqBDAo1ZFAAA0k81SfzVSBEsGFJMdoMyNwD0lxqBe19PhStCKFuQL1xbrVMzo9VwSlaG2JXnuKssMijiy9Y7Rxrfmb+NO23xrbGxY1yY5UPI+DwzKiZG1Hlc/TS4z+StO0rInV4bsvpwv7q7YmW+jzZL5m8oWeXZCFEA+01KjmPLGGIOtel4m6G+0Gu0b+8XHaK64O5dxzwyc2eflVR7zqnjuNAbDwX7kSdOr69g3UuJ1xsXFhhQ2ZwoJNvCoW7H4Cw7a3lk9VHJy5NnPjxei/E7XSjFCKaPu9T7vQVDmmT4yF4nh6f9CutOxYkcTjQZpc8Gb5Qj3+4cffTRMdha9+o69lXtKciHIhRLaSST0rfo6dPpqaSE+S7sEhsYzvNFMfBkyDYLodL07KjCwKXIyxsTvmtf9z6AV6VyT2d7oqSASd53UtTpjBIErNYxBuPylsSCORhqxHuG4Ut+ZYoXEFrkowJFtBbYd4tXLmhULN8yvG/zqa4lyiocMaYUZVRT/GA6RXitkyO1IaN4u6UOXcxMQRcL1Erbd9q+grbu7irjXJkZyu+DYZRkhRpb+N/rTkx2qm+SUJaDMkjMrhdp19BRPFiESdbHV+FuIGz0J21vhhvmkej7XFsju6v+xlklSMMsrdGpRY+noA4WZdo9dh2VBiXbqZrbhsPp6muqMaSKMXyACfmvKYsmSOWV42Qm6lDe+4X+o0eGHiZrR96kMLICpkKdTOTrdzbS24VIybQNARuacmmjkjj7+SVz4CFYgC2wCxNG/wf4Ro7p0B+rpawsQOHDX1tS6jQDQxwEkIgaTqBF1sy69NjoR2U/Eo6kufnliN54G1NhQIozkEcUXErfQk7GNgb/GsrrKJdS6x9Oh4AnXh6AC3bSGKhkcgzwRo0TrJDp+WQDccPAw1v276yx8qCRSsYsqsd1gSfm0UMVAQnUJYWKm4Kg6EenwpvlTEqSB1BSAb+IgHQetS1wNgAF9o4FjmwOZgE99J+EyiPvG35bN62upO+tedN1ezs5uT3eTiSgDgLSAb9d9eZmjy/oaZe1/PyKT2tCehfLJGaCzcVZ0+UEYgGqwFK40Lb2ux/+Q3rmWgIqWomE66qAQFirpAAFGuNAAA1fzVJuNUgRLBi5kmAjoHPlggqK4ENHqsGMs6XrkjA4mRfroU8x74tx6FZlG1t1XHUqJlPQmYM5/nTYnSICeolr2+bvv6UnMyaWd8hpm1A0G4elaKNlxOebpETAeXnyzHpZyxPSDrpodKFTq6jr9bKfrNXGBrCjFzMJ2gpzDLdpOOixlR8Beh1+8QHeRf3jiKiMFZq+Ga5JmK5Rjir+IzE6uHVrepxflsXG8VT9MSXyiV658lRVOxR5eN3cZbQE+NjsX7o/Wg2XmvLAEB8/SD2DdWUXZpCNM3lGkZzncRqmS34hGC9SKw8Pzhv/wAKVXIuTHJ6fDWsY8GqMr9RrCB6Hy3l2DJDDNCGIlXxDQhG3W38ON6KcrxDy0EovUjCzJx1+cv2vTfSToGbxgikqCcGF0aMLW02X9KJWYqCfH1C4b5w/f6qqxIdAMMjGUwsv3SO3dbRdw9aev5CS1geJ2j9TuI21VWCABHRqUX5Onwo9Fyw5gnELDvFN+hvvX3g14ORVJo7fdYvVa/NDtg7Ryxy7dRpA4aO/urTlfKc6RJGlQ46I7AmXQ6cbDf215zNlglNncjD/YjHjWycUPWepvKPpogOm3dJcKPMSNe0duytPaYt8r6L+x6eHH+uCReWdI5Zvc7GkvUzDpNtLg28NtmvH9KJ/hJA3TYOTwHptJ3dtbJUhWQ/ETYLSK54Hs42+TTjJ5nHy7qSBe9yrGyp4hH/AKjwXaT7qZOoCaIExY0YnyGVYhqyN4ertPEC/wB3zUnpOX5ma6SZrdbMDIqA/lgaj/U2nE1Q0gAzfms2dlAxhhAjHuwb6+pG4W4U8OMMVOoA8W1+sGhIYAN55WUA+XRraa2Y+nGhHMp2MYVNOohRY8L+npxpgBLYWSRocXFnJ0mZy44eF28H/wDIHxrHOcyYqhfDYp2AKABb4VL1EWA6LRx9TAcQdBtP1UzDlowWI8Sm/Cxt6bjRYhkmfea31KlwLaXIFzr2G16bLc3JJ4G3aT9dqUmRMYkP8zEbI9npI72E2TjLb7Il6j9RNdm5cWNh8ugc9PfzO43Ed1HobfKcXrjyP1GWW3ddKKZrGuO8pVA6VAsFAt7tBVoQb299IE7MxyXJrarFUIkC66gAAias0AADZuNU/GqAlgx0VMdwdSL/AEU3ws4Z+Gkp/mKO7l/qR6E/6hrXD1LzR2TPU1RGKW6IzyWEX5jXsuptqbb7DebcK3fDbmJMQYRx/wCbKfKi/qx3LVQ5Zp7eDlIznoGV0hGc9xY4JU7qVpI5k77vWAXqQgHRQdCL2sae+1MHXhflXAxPCg390B0n9DW2yjtnD0ryOObM56CAy8jvrKOCiyjcB++2oBR3QtxOrGsIqgvkwm7CuCGG41Ru1e2mrDobTdVyRS5RnB9CXww9HjhuHDePWm0WWQobfv8AWsLG1ydNCjIlLi20Xh1Aj02j9qk+UG12/wAWqovkkW0qz1v2cxeiKNQb307dPrpL+zfPDH0xuRoQFbYfu37dxrqvgzTtGuNCxyPYNFWO4A1Y63uSNAfdQaLPM6qbksOu9yLkGzDjwtrwqhI6BWEGyWw3P34mNyP/ABMfvaX02gUweXrD2ANwTqb202b6tIaJGFZpGuLXIC3DHgWO8DdccNtBsHOXHJhnTvBInRA7k9MZ3rb1+6eN9KqJLJBhPCyvw2UpubMOgk/EXofNfp4k6aacLVOeNxs0dMT5GLDmGdeELe/Vqw9NnvpG4Ez8wFyWDqem26w49R4ACuXCrN4pRJjCnZSfAfgdZfCB0aEuTwBv5if0pMcyzGmcYOG9gpvLMN20nax+6N1WyGUxBvJ5jLk9WHgsLDSbIbd+5+ao99NMeKPFjjjQEKAW4a+pLb2O81Wo0Kho0x8OLFjUL1Mz+JnJ8Ttv6j+lQkyglraXTXS971VAAzV+pO6t0kdDEDUGxdtvH3UJyMwsSLr+UgjIHDQa8fUmgkgZPMYEW4MCWB1BF+I2UybIaTpB2DTj9NWTZLGJeefvMzu7dXdgXB+c3ZsH100xGEuXkubeKZ7X2DQa02IzvkFqxWjpaLgeFvCeHxqcMZ7vThcHje/YaANeg+gzgkssiABg3E28Qsd2zZasmujsBp4t3E+lICQNUGm+5YWB2D9fSt8KPvZYw3zjc7rA6/RWOThE5nwOJcEIX20z2HM8SBTb8Jjrf+pMesj/AOvRSX5vlnmWdmZn/knYr6ITZB7lAFYQjcZP/lX0NUtqSOfLkayr/rf1MJPe2/gem8kzxmYqvvWyP2bj7uFJ32ULfmpucRn6eNcNbXRpPtnoXujZnDsHoQqKHSkAwNK4UAAETVnhQAAM341znxVQEsGZ8n5FkctlyDzCaOCKZhIkETCWbtuPAoI7TWzMQqNck8NTuBtW2XD+yVm8TWGRxJY5zZkciCJemEAlBuO1nO9vWmjeQH7dvjTx41BF9QlJyJB2UqSx2YEhl6XB+BHvFOSobvAdin3mqfKEQ1wUePZMT4szwt/lm3aNx94pVc9xImyIiQbutm1+adK5muS5nK+DWaQhwrStZQSeNLTCxIYMEOq+KV3VidT0g8BsFGiM7OTls6lFUJJ0MaAHQ7/fTjNGrfxvp6sUdTHRFT0GKseFcnE1bQMiLFEL8tktL0n/ADFK+/iD7jTLGYq6kcQaSA2iKJ65yvLLwAkgGynXfxBt8aGcs4LcA6W1+TVoEdUXwTEViTCx4cCPoplEx8HD7v06VYjQk3k/Mjsd1rfvfb602JOvYaoQCC8E4kP4dtXGgK/fJ7fvUMCgkNwNwdDax01pkjEQmmy8PJmwoLp3xEjSfMQjUL9onT0rWZizY8h83jW+2xvr61Wo1oJDHWPjDEiAA1ZhqW1O8ljqb1Tzu56TwW9vopAygHL5BZiL38IB8RNgTwGgpnbRu0fQtKxDEbPkjvCzGyILm97eEacPX6aEys3dstyA7WYDeBrY+l6e4kGDJl+rU3u58XoOPxJpt5dP43VVkCA0lnEEcszG3Spb9viaBc9kYRwR38Lyjq9bAm3xrQSE9CJkeVoWZL9NySx6tBrrx21pg2JTQVYAkMVkZCxg+XW+o1vf021ED8uwJF7tccbjtvSA0AZZfgl6tQD8L7a3yluoNzuPvpkskYy5jknB5PkzqbMU7mP1knulx8lOtu0UK9r3Kcq5ao4STTu42siIF+HUfjXNk5kiZduXcE5bcb8en8k5NI94gTisqQRDzTHrPZfpX9TSoxYI5+aQq407nHXTY0dz8fqocuX5GH2rzMdlUl1/odNev88A9yHl/wCHV5vn2WO/zVFur3m5FKJPKKTdsQ0qVCNVFhXCmAAaVwpAMCjXGmIQDCTzV0nmrRCRLBn/2Q==") center/cover no-repeat;pointer-events:none}
+  .counter{font-size:clamp(11px,1vw,13px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-deep);margin-bottom:6px}
+  .progress{height:6px;border-radius:99px;background:rgba(214,51,127,.18);margin-bottom:12px;overflow:hidden;margin-right:clamp(70px,7vw,96px)}
+  .progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff7eb9,#ffb300);transition:width .4s}
+  .question{font-size:clamp(20px,2.4vw,32px);font-weight:800;line-height:1.25;margin-bottom:clamp(14px,1.6vw,22px);color:var(--text)}
+  .answers{display:grid;gap:10px}
+  .answer{cursor:pointer;text-align:left;font:inherit;font-size:clamp(16px,1.6vw,21px);font-weight:700;color:var(--text);
+    padding:clamp(12px,1.2vw,16px) 18px;border-radius:16px;border:2px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.72);transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;position:relative}
+  .answer:hover:not(:disabled){transform:translateX(4px);border-color:var(--pink);background:#fff;box-shadow:0 4px 16px rgba(255,111,174,.55)}
+  .answer:disabled{cursor:default}
+  .answer.correct{background:rgba(47,191,132,.92);border-color:#fff;color:#fff;box-shadow:0 0 22px rgba(47,191,132,.7)}
+  .answer.wrong{background:rgba(224,38,79,.92);border-color:#fff;color:#fff;box-shadow:0 0 22px rgba(224,38,79,.7)}
+  .answer.correct::after,.answer.wrong::after{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:900}
+  .answer.correct::after{content:"✓"}
+  .answer.wrong::after{content:"✗"}
+  .message{min-height:1.5em;margin-top:12px;font-weight:800;font-size:clamp(15px,1.5vw,19px);color:var(--bad);opacity:0;transition:opacity .25s}
+  .message.show{opacity:1}
+  .hint{font-size:clamp(13px,1.2vw,16px);line-height:1.35;margin-top:4px;color:var(--text);font-weight:600;min-height:1.3em}
+
+  /* ---------- ОВЕРЛЕИ: старт и финал ---------- */
+  .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+  .overlay.show{display:flex}
+  .start{background:radial-gradient(ellipse at 40% 60%,rgba(255,111,174,.3),rgba(60,10,40,.55))}
+  .card{max-width:520px;width:100%;margin:auto;text-align:center;border-radius:30px;padding:clamp(22px,3.5vw,40px);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  .card .crown{font-size:clamp(38px,6vw,60px);line-height:1;margin-bottom:6px}
+  .card h1{font-size:clamp(24px,3.6vw,38px);letter-spacing:.03em;margin-bottom:6px;
+    background:linear-gradient(90deg,var(--pink-deep),#ff4f9a 60%,#e8a13a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card p{font-size:clamp(15px,1.7vw,19px);line-height:1.4;margin-bottom:16px;font-weight:600}
+  .card label{display:block;font-weight:800;margin-bottom:8px;color:var(--pink-deep)}
+  .card input{width:100%;font:inherit;font-size:20px;font-weight:700;text-align:center;padding:14px 16px;border-radius:16px;
+    border:2px solid #fff;background:rgba(255,255,255,.9);color:var(--text);outline:none;margin-bottom:8px}
+  .card input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,111,174,.35)}
+  .err{min-height:1.3em;color:var(--bad);font-weight:700;font-size:15px;margin-bottom:8px}
+  .btn-main{cursor:pointer;font:inherit;font-weight:800;font-size:clamp(16px,1.8vw,20px);color:#fff;border:0;
+    padding:14px 38px;border-radius:999px;background:linear-gradient(90deg,#ff7eb9,#ff4f9a);
+    box-shadow:0 6px 24px rgba(255,79,154,.6);transition:transform .15s}
+  .btn-main:hover{transform:scale(1.05)}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ---------- ФИНАЛ ---------- */
+  .final{background:radial-gradient(ellipse at 35% 55%,rgba(255,111,174,.4),rgba(60,10,40,.68))}
+  .final.bad{background:radial-gradient(ellipse at 40% 55%,rgba(70,85,120,.55),rgba(14,18,32,.82))}
+  .fcard{max-width:540px;padding-top:clamp(16px,2.4vw,26px);padding-bottom:clamp(16px,2.4vw,26px)}
+  .verdict{font-family:"Snell Roundhand","Brush Script MT","Segoe Script","Apple Chancery",cursive;font-style:italic;font-weight:700;
+    font-size:clamp(46px,8vw,78px);line-height:1.05;margin-bottom:2px;
+    background:linear-gradient(90deg,#d6337f,#ff4f9a 45%,#e8a13a);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 6px rgba(214,51,127,.3))}
+  .who{font-weight:800;font-size:clamp(18px,2.4vw,26px);margin-bottom:4px}
+  .cat-stage{position:relative;width:min(300px,56vw,38vh);aspect-ratio:1/1;margin:0 auto 6px}
+  .cat-wrap{position:absolute;inset:0;display:none}
+  .cat-wrap svg,.cat-wrap video{width:100%;height:100%;display:block;border-radius:18px;object-fit:cover}
+  .cat-wrap video{position:absolute;inset:0}
+  .final.good #catGood{display:block}
+  .final.bad #catBad{display:block}
+  .final .stats{font-size:clamp(15px,1.7vw,19px);font-weight:700;margin-bottom:4px}
+  .final .review{font-size:clamp(13px,1.4vw,16px);font-weight:600;margin-bottom:12px;min-height:1.2em;opacity:.9}
+  .final.bad .fcard{background:rgba(58,68,96,.78);color:#e8ecf6;border-color:rgba(190,205,235,.5);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  .final.bad .verdict{background:linear-gradient(90deg,#aab8d8,#7f93bd);-webkit-background-clip:text;background-clip:text;filter:none}
+
+  /* ---------- АНИМАЦИЯ КОШЕК ---------- */
+  .tb{transform-box:fill-box;transform-origin:center}
+  /* хорошая: коробка */
+  .cat-rise{transform:translateY(150px)}
+  .play .cat-rise{animation:rise 1.7s .95s cubic-bezier(.2,.9,.3,1.12) both}
+  @keyframes rise{0%{transform:translateY(150px)}55%{transform:translateY(-14px)}78%{transform:translateY(6px)}100%{transform:translateY(0)}}
+  .play .lid{animation:lid 1.1s .35s cubic-bezier(.5,0,.6,1) both}
+  .lid{transform-origin:150px 168px}
+  @keyframes lid{0%{transform:translate(0,0) rotate(0)}15%{transform:translate(0,-4px) rotate(-1.5deg)}30%{transform:translate(0,0) rotate(1.5deg)}
+    100%{transform:translate(95px,-95px) rotate(34deg);opacity:0}}
+  .paws{opacity:0}
+  .play .paws{animation:fadein .5s 2.3s both}
+  @keyframes fadein{to{opacity:1}}
+  .play .wave{animation:wave 1.1s 2.8s ease-in-out infinite;transform-origin:196px 178px}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-26deg) translateY(-6px)}}
+  .blink{animation:blink 4.2s infinite 3s}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  .heart{opacity:0;fill:#ff5fa2}
+  .play .heart{animation:heart 2.8s infinite ease-out}
+  @keyframes heart{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.15)}}
+  .twinkle{opacity:0}
+  .play .twinkle{animation:twinkle 1.8s infinite ease-in-out}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+  .headtilt{animation:tilt 3.6s 3.2s ease-in-out infinite;transform-origin:150px 150px}
+  @keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(4deg)}60%{transform:rotate(-4deg)}}
+
+  /* грустная */
+  .rain line{animation:rain .9s linear infinite}
+  @keyframes rain{from{transform:translate(0,-40px)}to{transform:translate(-14px,300px)}}
+  .sob{animation:sob 1.1s infinite ease-in-out;transform-origin:150px 250px}
+  @keyframes sob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(2px) rotate(-.6deg)}50%{transform:translateY(-1px)}75%{transform:translateY(2px) rotate(.6deg)}}
+  .tear{fill:#8fd3ff;opacity:0;animation:tear 1.6s infinite ease-in}
+  @keyframes tear{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(70px)}}
+  .ripple{animation:ripple 2.2s infinite ease-out;transform-origin:center;transform-box:fill-box}
+  @keyframes ripple{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+
+  /* ---------- АДАПТИВ ---------- */
+  @media (max-aspect-ratio:1/1){ .bg-video{object-position:76% center} }
+  @media (max-width:900px){ .panel{width:min(520px,calc(100vw - 36px))} }
+  @media (max-width:600px){
+    .topbar{flex-wrap:wrap;justify-content:center;gap:8px}
+    .title{padding:6px 12px}
+    .scorepill{padding:6px 12px;max-width:60vw}
+    .panel{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;padding:14px;padding-top:30px;border-radius:20px}
+    .avatar{width:58px;height:58px;top:-26px}
+    .progress{margin-right:64px}
+    .answers{grid-template-columns:1fr 1fr}
+    .question{font-size:19px;margin-bottom:12px;padding-right:0}
+    .message{margin-top:8px}
+  }
+  @media (max-height:480px) and (orientation:landscape){
+    .panel{width:clamp(300px,40vw,460px);padding:12px;padding-top:24px}
+    .avatar{width:52px;height:52px;top:-20px}
+    .question{font-size:18px;margin-bottom:8px}
+    .answer{padding:8px 14px;font-size:15px}
+    .counter{margin-bottom:2px}
+    .progress{margin-bottom:6px}
+    .message{margin-top:6px;min-height:1.2em}
+    .answers{gap:6px}
+    .hint{display:none}
+    .verdict{font-size:34px}
+    .who{font-size:16px;margin-bottom:2px}
+    .cat-stage{width:min(150px,34vh)}
+    .fcard{padding:10px 16px}
+    .final .stats,.final .review{font-size:13px;margin-bottom:6px}
+    .btn-main{padding:9px 28px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Слои видео: нижний — фон, выше — реакции, ещё выше — летающие украшения и интерфейс -->
+<video id="videoWelcome" class="bg-video" src="privet.mp4.MP4" autoplay muted loop playsinline preload="auto"></video>
+<video id="videoSuccess" class="bg-video" src="ura.mp4.MP4" playsinline preload="auto"></video>
+<video id="videoOops"    class="bg-video" src="oops.mp4.MP4" playsinline preload="auto"></video>
+
+<div id="floaters"></div>
+
+<div id="ui">
+  <div class="topbar">
+    <div class="glass title-wrap"><div class="title">👑 Le passé composé · A2</div></div>
+    <div class="glass scorepill" id="scorePill"><span class="nm" id="pillName"></span><span class="st" id="pillScore">★ 0/0</span></div>
+    <button class="glass btn-restart" id="btnRestart" type="button">Recommencer</button>
+  </div>
+
+  <div class="glass panel" id="panel">
+    <div class="avatar" aria-hidden="true"></div>
+    <div class="counter" id="counter"></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <!-- Стартовый экран: имя ученицы -->
+  <div class="overlay start show" id="start">
+    <form class="glass card" id="startForm" autocomplete="off">
+      <div class="crown">👑</div>
+      <h1>Le passé composé</h1>
+      <p>Quiz de français · niveau A2<br>15 questions</p>
+      <label for="nameInput">Comment tu t’appelles ?</label>
+      <input id="nameInput" type="text" maxlength="24" placeholder="Ton prénom" enterkeyhint="go">
+      <div class="err" id="nameErr"></div>
+      <button class="btn-main" type="submit">Commencer</button>
+    </form>
+  </div>
+
+  <!-- Финал -->
+  <div class="overlay final" id="final">
+    <div class="glass card fcard">
+      <div class="verdict" id="verdict">Très bien</div>
+      <div class="who" id="who"></div>
+
+      <div class="cat-stage" id="catStage">
+
+        <!-- ===== Золотая шиншилла в коробке ===== -->
+        <div class="cat-wrap" id="catGood">
+<svg viewBox="0 0 300 300" role="img" aria-label="Chaton chinchilla doré qui sort d’une boîte cadeau">
+  <defs>
+    <radialGradient id="gFur" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#fff6e0"/><stop offset=".5" stop-color="#f8dc9c"/><stop offset="1" stop-color="#dfa24f"/></radialGradient>
+    <radialGradient id="gEye" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#c4f7d3"/><stop offset=".65" stop-color="#43b97f"/><stop offset="1" stop-color="#1f7a50"/></radialGradient>
+    <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ccb"/><stop offset="1" stop-color="#ee5f9f"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#ffd05a"/><stop offset="1" stop-color="#f0b43c"/></linearGradient>
+    <radialGradient id="gBg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff3f9"/><stop offset="1" stop-color="#ffd0e6"/></radialGradient>
+    <path id="hrt" d="M0 -3 C-7 -12 -19 -2 0 12 C19 -2 7 -12 0 -3 Z"/>
+    <path id="spk" d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z"/>
+  </defs>
+  <rect width="300" height="300" rx="22" fill="url(#gBg)"/>
+  <ellipse cx="150" cy="286" rx="108" ry="9" fill="rgba(150,40,100,.25)"/>
+
+  <!-- внутренняя задняя стенка коробки -->
+  <rect x="54" y="172" width="192" height="100" rx="10" fill="#b13a73"/>
+
+  <!-- кошка (поднимается из коробки) -->
+  <g class="cat-rise">
+    <ellipse cx="150" cy="208" rx="60" ry="58" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2"/>
+    <ellipse cx="150" cy="212" rx="30" ry="34" fill="#fffaf3" opacity=".9"/>
+    <g class="headtilt">
+      <!-- уши -->
+      <path d="M92 94 C84 62 88 38 98 33 C110 36 132 52 139 72 Z" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M208 94 C216 62 212 38 202 33 C190 36 168 52 161 72 Z" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M100 82 C98 62 100 49 104 46 C113 50 124 60 129 73 Z" fill="#f7b3c6"/>
+      <path d="M200 82 C202 62 200 49 196 46 C187 50 176 60 171 73 Z" fill="#f7b3c6"/>
+      <!-- голова -->
+      <ellipse cx="97" cy="130" rx="24" ry="19" fill="url(#gFur)"/>
+      <ellipse cx="203" cy="130" rx="24" ry="19" fill="url(#gFur)"/>
+      <ellipse cx="150" cy="112" rx="66" ry="56" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2"/>
+      <path d="M150 62 L150 78 M135 66 L140 80 M165 66 L160 80" stroke="#e8b565" stroke-width="3.2" stroke-linecap="round" opacity=".55" fill="none"/>
+      <ellipse cx="150" cy="136" rx="26" ry="18" fill="#fffaf3"/>
+      <ellipse cx="100" cy="134" rx="12" ry="7.5" fill="#ff9db8" opacity=".5"/>
+      <ellipse cx="200" cy="134" rx="12" ry="7.5" fill="#ff9db8" opacity=".5"/>
+      <!-- глаза -->
+      <g class="tb blink">
+        <ellipse cx="122" cy="108" rx="15.5" ry="17.5" fill="url(#gEye)" stroke="#3b2418" stroke-width="3"/>
+        <ellipse cx="122" cy="109" rx="6.2" ry="11.5" fill="#1b0f0a"/>
+        <circle cx="127.5" cy="101" r="4.8" fill="#fff"/><circle cx="117.5" cy="115" r="2.4" fill="#fff"/>
+      </g>
+      <g class="tb blink">
+        <ellipse cx="178" cy="108" rx="15.5" ry="17.5" fill="url(#gEye)" stroke="#3b2418" stroke-width="3"/>
+        <ellipse cx="178" cy="109" rx="6.2" ry="11.5" fill="#1b0f0a"/>
+        <circle cx="183.5" cy="101" r="4.8" fill="#fff"/><circle cx="173.5" cy="115" r="2.4" fill="#fff"/>
+      </g>
+      <path d="M106 103 Q100 99 95 94 M194 103 Q200 99 205 94" stroke="#3b2418" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- нос и рот -->
+      <path d="M142.5 124 Q150 119.5 157.5 124 Q154.5 132.5 150 134.5 Q145.5 132.5 142.5 124 Z" fill="#e8869f" stroke="#8a3a50" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M150 134.5 L150 140 M150 140 Q143 148 136 142 M150 140 Q157 148 164 142" stroke="#a65a6e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="150" cy="150" rx="6" ry="4.5" fill="#f08aa4" opacity=".85"/>
+      <path d="M116 136 L68 126 M116 141 L66 142 M118 146 L72 158 M184 136 L232 126 M184 141 L234 142 M182 146 L228 158" stroke="#d9c3a0" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+
+  <!-- передняя стенка коробки -->
+  <rect x="48" y="188" width="204" height="90" rx="12" fill="url(#gBox)"/>
+  <rect x="48" y="188" width="204" height="90" rx="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+  <rect x="138" y="188" width="24" height="90" fill="url(#gGold)"/>
+  <circle cx="72" cy="215" r="3.5" fill="#fff" opacity=".7"/><circle cx="96" cy="248" r="3.5" fill="#fff" opacity=".7"/>
+  <circle cx="210" cy="225" r="3.5" fill="#fff" opacity=".7"/><circle cx="228" cy="258" r="3.5" fill="#fff" opacity=".7"/>
+  <rect x="42" y="176" width="216" height="18" rx="7" fill="#ff7eb9" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+  <rect x="138" y="176" width="24" height="18" fill="url(#gGold)"/>
+
+  <!-- лапки на краю -->
+  <g class="paws">
+    <ellipse cx="108" cy="178" rx="19" ry="13" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2"/>
+    <path d="M100 176 L100 183 M108 174 L108 184 M116 176 L116 183" stroke="#e0b070" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="wave"><ellipse cx="196" cy="178" rx="19" ry="13" fill="url(#gFur)" stroke="#d39a4a" stroke-width="2"/>
+    <path d="M188 176 L188 183 M196 174 L196 184 M204 176 L204 183" stroke="#e0b070" stroke-width="1.6" stroke-linecap="round"/></g>
+  </g>
+
+  <!-- крышка -->
+  <g class="lid">
+    <rect x="38" y="146" width="224" height="38" rx="10" fill="#ff7eb9" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+    <rect x="138" y="146" width="24" height="38" fill="url(#gGold)"/>
+    <ellipse cx="128" cy="140" rx="22" ry="13" fill="#ffd05a" stroke="#f0b43c" stroke-width="2.5" transform="rotate(-18 128 140)"/>
+    <ellipse cx="172" cy="140" rx="22" ry="13" fill="#ffd05a" stroke="#f0b43c" stroke-width="2.5" transform="rotate(18 172 140)"/>
+    <circle cx="150" cy="144" r="8" fill="#ffe9a8" stroke="#f0b43c" stroke-width="2.5"/>
+  </g>
+
+  <!-- сердечки и блёстки -->
+  <g>
+    <use href="#hrt" class="heart tb" x="70" y="120" style="animation-delay:2.6s"/>
+    <use href="#hrt" class="heart tb" x="232" y="108" style="animation-delay:3.1s"/>
+    <use href="#hrt" class="heart tb" x="52" y="170" style="animation-delay:3.6s"/>
+    <use href="#hrt" class="heart tb" x="252" y="160" style="animation-delay:4.0s"/>
+    <use href="#hrt" class="heart tb" x="150" y="40" style="animation-delay:4.4s"/>
+    <use href="#spk" class="twinkle tb" x="60" y="70" fill="#ffd05a" style="animation-delay:2.4s"/>
+    <use href="#spk" class="twinkle tb" x="240" y="62" fill="#ffd05a" style="animation-delay:2.9s"/>
+    <use href="#spk" class="twinkle tb" x="262" y="130" fill="#fff" style="animation-delay:3.3s"/>
+    <use href="#spk" class="twinkle tb" x="38" y="130" fill="#fff" style="animation-delay:3.7s"/>
+    <use href="#spk" class="twinkle tb" x="200" y="28" fill="#ffd05a" style="animation-delay:3.0s"/>
+  </g>
+</svg>
+        </div>
+
+        <!-- ===== Грустная дворовая кошка ===== -->
+        <div class="cat-wrap" id="catBad">
+<svg viewBox="0 0 300 300" role="img" aria-label="Chat de gouttière sale et triste qui pleure sous la pluie">
+  <defs>
+    <linearGradient id="bBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b8c"/><stop offset="1" stop-color="#2f384f"/></linearGradient>
+    <radialGradient id="bFur" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#c2b29b"/><stop offset=".65" stop-color="#a39280"/><stop offset="1" stop-color="#7c6c5b"/></radialGradient>
+    <radialGradient id="bEye" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#cfe8cf"/><stop offset=".7" stop-color="#7fae86"/><stop offset="1" stop-color="#4a7656"/></radialGradient>
+    <clipPath id="bClip"><rect width="300" height="300" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#bClip)">
+    <rect width="300" height="300" fill="url(#bBg)"/>
+    <!-- кирпичная стена -->
+    <g opacity=".18" stroke="#1d2233" stroke-width="2">
+      <path d="M0 60 H300 M0 110 H300 M0 160 H300 M0 210 H300 M60 10 V60 M180 10 V60 M120 60 V110 M240 60 V110 M60 110 V160 M180 110 V160 M120 160 V210 M240 160 V210"/>
+    </g>
+    <!-- старая мокрая коробка -->
+    <path d="M196 196 L284 196 L290 286 L190 286 Z" fill="#8d6e49"/>
+    <path d="M196 196 L170 178 L214 186 Z" fill="#a6835a"/>
+    <path d="M284 196 L304 180 L274 188 Z" fill="#a6835a"/>
+    <path d="M205 220 Q230 232 214 262 Q250 250 270 268" fill="none" stroke="#5e4529" stroke-width="5" opacity=".5"/>
+    <ellipse cx="240" cy="290" rx="60" ry="14" fill="#2a3249" opacity=".7"/>
+    <!-- лужа -->
+    <ellipse cx="130" cy="287" rx="112" ry="15" fill="#46567a" opacity=".85"/>
+    <ellipse class="ripple" cx="82" cy="287" rx="22" ry="5" fill="none" stroke="#a9c1ea" stroke-width="2"/>
+    <ellipse class="ripple" cx="196" cy="289" rx="22" ry="5" fill="none" stroke="#a9c1ea" stroke-width="2" style="animation-delay:1.1s"/>
+
+    <g class="sob">
+      <!-- хвост -->
+      <path d="M96 262 Q54 268 48 238 Q46 222 58 218" fill="none" stroke="#8a7a68" stroke-width="17" stroke-linecap="round"/>
+      <path d="M96 262 Q54 268 48 238" fill="none" stroke="#5e4a38" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+      <!-- тело: худое -->
+      <path d="M96 226 Q92 184 128 178 L172 178 Q208 184 204 226 Q206 266 184 276 L116 276 Q94 266 96 226 Z" fill="url(#bFur)"/>
+      <path d="M116 212 Q150 220 184 212 M118 232 Q150 240 182 232 M122 252 Q150 258 178 252" stroke="#6e5f50" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>
+      <ellipse cx="120" cy="238" rx="17" ry="10" fill="#5d4633" opacity=".6"/>
+      <ellipse cx="184" cy="224" rx="12" ry="8" fill="#5d4633" opacity=".55"/>
+      <path d="M132 276 L132 288 Q150 292 168 288 L168 276" fill="#8f7f6c"/>
+      <ellipse cx="128" cy="284" rx="17" ry="9" fill="#9c8c78"/><ellipse cx="172" cy="284" rx="17" ry="9" fill="#9c8c78"/>
+      <ellipse cx="128" cy="286" rx="10" ry="4" fill="#5d4633" opacity=".6"/>
+
+      <!-- уши: опущенные, одно рваное -->
+      <path d="M90 128 C70 118 52 112 44 98 C60 88 92 96 112 112 Z" fill="url(#bFur)"/>
+      <path d="M92 124 C78 116 66 110 58 102 C70 98 88 104 102 114 Z" fill="#b98f86" opacity=".85"/>
+      <path d="M210 128 C230 118 248 112 256 98 L246 100 L250 92 C232 90 208 96 188 112 Z" fill="url(#bFur)"/>
+      <path d="M208 124 C222 116 232 110 240 104 C230 100 214 106 200 114 Z" fill="#b98f86" opacity=".85"/>
+      <!-- голова -->
+      <path d="M86 150 L72 154 L84 160 L74 168 L88 170 L82 180 L96 178 Z" fill="#a39280"/>
+      <path d="M214 150 L228 154 L216 160 L226 168 L212 170 L218 180 L204 178 Z" fill="#a39280"/>
+      <ellipse cx="150" cy="150" rx="66" ry="54" fill="url(#bFur)"/>
+      <ellipse cx="108" cy="122" rx="15" ry="9" fill="#5d4633" opacity=".5"/>
+      <ellipse cx="196" cy="168" rx="13" ry="7" fill="#5d4633" opacity=".45"/>
+      <path d="M140 102 L143 120 M152 100 L152 118 M164 102 L161 120" stroke="#6e5f50" stroke-width="3.4" stroke-linecap="round" opacity=".5" fill="none"/>
+      <ellipse cx="150" cy="170" rx="26" ry="17" fill="#cdbfa9"/>
+      <!-- глаза: большие, заплаканные -->
+      <ellipse cx="121" cy="150" rx="16" ry="17" fill="url(#bEye)" stroke="#33261b" stroke-width="3"/>
+      <ellipse cx="179" cy="150" rx="16" ry="17" fill="url(#bEye)" stroke="#33261b" stroke-width="3"/>
+      <ellipse cx="121" cy="153" rx="8" ry="11" fill="#1b0f0a"/><ellipse cx="179" cy="153" rx="8" ry="11" fill="#1b0f0a"/>
+      <circle cx="126" cy="146" r="5.4" fill="#fff"/><circle cx="184" cy="146" r="5.4" fill="#fff"/>
+      <circle cx="117" cy="158" r="2.6" fill="#fff"/><circle cx="175" cy="158" r="2.6" fill="#fff"/>
+      <!-- тяжёлые веки -->
+      <path d="M103 146 Q121 132 138 142 L138 133 Q121 124 103 134 Z" fill="#a39280" stroke="#33261b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M197 146 Q179 132 162 142 L162 133 Q179 124 197 134 Z" fill="#a39280" stroke="#33261b" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- грустные брови -->
+      <path d="M100 130 L136 118 M200 130 L164 118" stroke="#33261b" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- слёзы: дорожки и капли -->
+      <path d="M112 166 Q106 190 110 212 Q116 196 119 168 Z" fill="#8fd3ff" opacity=".75"/>
+      <path d="M188 166 Q194 190 190 212 Q184 196 181 168 Z" fill="#8fd3ff" opacity=".75"/>
+      <ellipse class="tear tb" cx="110" cy="214" rx="4" ry="6" style="animation-delay:0s"/>
+      <ellipse class="tear tb" cx="190" cy="214" rx="4" ry="6" style="animation-delay:.5s"/>
+      <ellipse class="tear tb" cx="116" cy="200" rx="3" ry="5" style="animation-delay:1s"/>
+      <ellipse class="tear tb" cx="184" cy="200" rx="3" ry="5" style="animation-delay:1.3s"/>
+      <!-- нос, рот -->
+      <path d="M142.5 166 Q150 161.5 157.5 166 Q154.5 174 150 176 Q145.5 174 142.5 166 Z" fill="#b8828a" stroke="#6a3c46" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="150" cy="190" rx="10" ry="8" fill="#5a2a35"/><ellipse cx="150" cy="194" rx="6" ry="3.6" fill="#d98a9a"/>
+      <path d="M150 176 L150 182 M150 182 Q142 178 136 186 M150 182 Q158 178 164 186" stroke="#6a3c46" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <!-- усы поникшие -->
+      <path d="M118 174 L74 182 M118 180 L72 198 M120 186 L80 210 M182 174 L226 182 M182 180 L228 198 M180 186 L220 210" stroke="#ddd0bb" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      <!-- грязь на мордочке -->
+      <circle cx="132" cy="108" r="4" fill="#5d4633" opacity=".5"/><circle cx="170" cy="110" r="3" fill="#5d4633" opacity=".5"/>
+      <circle cx="104" cy="166" r="3" fill="#5d4633" opacity=".5"/>
+    </g>
+
+    <!-- дождь -->
+    <g class="rain" stroke="#b9cdee" stroke-width="2" stroke-linecap="round" opacity=".55">
+      <line x1="20" y1="0" x2="12" y2="22" style="animation-delay:0s"/><line x1="52" y1="0" x2="44" y2="22" style="animation-delay:.3s"/>
+      <line x1="84" y1="0" x2="76" y2="22" style="animation-delay:.6s"/><line x1="116" y1="0" x2="108" y2="22" style="animation-delay:.15s"/>
+      <line x1="148" y1="0" x2="140" y2="22" style="animation-delay:.45s"/><line x1="180" y1="0" x2="172" y2="22" style="animation-delay:.75s"/>
+      <line x1="212" y1="0" x2="204" y2="22" style="animation-delay:.2s"/><line x1="244" y1="0" x2="236" y2="22" style="animation-delay:.5s"/>
+      <line x1="276" y1="0" x2="268" y2="22" style="animation-delay:.8s"/><line x1="36" y1="0" x2="28" y2="22" style="animation-delay:.65s"/>
+      <line x1="132" y1="0" x2="124" y2="22" style="animation-delay:.1s"/><line x1="228" y1="0" x2="220" y2="22" style="animation-delay:.55s"/>
+      <line x1="260" y1="0" x2="252" y2="22" style="animation-delay:.35s"/><line x1="68" y1="0" x2="60" y2="22" style="animation-delay:.9s"/>
+    </g>
+  </g>
+</svg>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div class="review" id="review"></div>
+      <button class="btn-main" id="btnAgain" type="button">Rejouer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- ВОПРОСЫ (passé composé, A2) ---------- */
+  var QUESTIONS = [
+    { question: 'Hier, nous ___ un film.',
+      answers: ['avons regardé', 'sommes regardé', 'regardons'], correctIndex: 0,
+      hint: 'Les verbes en -er (regarder) se conjuguent avec avoir : avoir + participe en -é.' },
+    { question: 'Samedi dernier, Marie ___ au cinéma.',
+      answers: ['a allé', 'est allée', 'est allé'], correctIndex: 1,
+      hint: 'Aller se conjugue avec être : le participe s’accorde avec le sujet (Marie → féminin).' },
+    { question: 'Tu ___ ton téléphone ce matin ?',
+      answers: ['as prendu', 'es pris', 'as pris'], correctIndex: 2,
+      hint: 'Prendre a un participe passé irrégulier : pris.' },
+    { question: 'Mes parents ___ à Lyon hier soir.',
+      answers: ['ont arrivé', 'sont arrivés', 'est arrivés'], correctIndex: 1,
+      hint: 'Arriver se conjugue avec être : le participe s’accorde (parents → pluriel).' },
+    { question: 'Hier, elle ___ ses devoirs avant le dîner.',
+      answers: ['a fini', 'est finie', 'finit'], correctIndex: 0,
+      hint: 'Finir se conjugue avec avoir. « Finit » est au présent, pas au passé.' },
+    { question: 'Ce matin, Léa et Sofia ___ de la maison à 8 heures.',
+      answers: ['sont sortis', 'ont sorti', 'sont sorties'], correctIndex: 2,
+      hint: 'Sortir se conjugue avec être. Léa et Sofia → féminin pluriel : sorties.' },
+    { question: 'Hier, j’___ un gâteau pour ton anniversaire.',
+      answers: ['ai faisé', 'suis fait', 'ai fait'], correctIndex: 2,
+      hint: 'Faire a un participe passé irrégulier : fait (avec avoir).' },
+    { question: 'Ce matin, il ___ de l’eau.',
+      answers: ['a bu', 'est bu', 'a bois'], correctIndex: 0,
+      hint: 'Boire a un participe passé irrégulier : bu.' },
+    { question: 'Hier, je ___ mangé de viande.',
+      answers: ['ne suis pas', 'n’ai pas', 'ne pas ai'], correctIndex: 1,
+      hint: 'Négation : ne + auxiliaire + pas + participe → je n’ai pas mangé.' },
+    { question: 'Hier, tu ___ ma sœur à la fête ?',
+      answers: ['es vu', 'as voyé', 'as vu'], correctIndex: 2,
+      hint: 'Voir a un participe passé irrégulier : vu.' },
+    { question: 'Ce matin, elle ___ à 7 heures.',
+      answers: ['a levé', 's’est levée', 's’est levé'], correctIndex: 1,
+      hint: 'Les verbes pronominaux se conjuguent avec être et le participe s’accorde : elle s’est levée.' },
+    { question: 'Dimanche dernier, Pauline ___ chez elle.',
+      answers: ['a resté', 'est restée', 'est resté'], correctIndex: 1,
+      hint: 'Rester se conjugue avec être : Pauline → restée (féminin).' },
+    { question: 'La semaine dernière, il ___ un livre.',
+      answers: ['a lit', 'est lu', 'a lu'], correctIndex: 2,
+      hint: 'Lire a un participe passé irrégulier : lu (avec avoir).' },
+    { question: 'Hier, j’___ très peur.',
+      answers: ['suis eu', 'ai eu', 'ai avu'], correctIndex: 1,
+      hint: 'Avoir se conjugue avec avoir : j’ai eu (participe passé : eu).' },
+    { question: 'Hier, les garçons ___ à l’école à pied.',
+      answers: ['ont allé', 'sont allés', 'sont allé'], correctIndex: 1,
+      hint: 'Aller se conjugue avec être : les garçons → masculin pluriel : allés.' }
+  ];
+  var TOTAL = QUESTIONS.length;
+
+  var FALLBACK_DEFAULT_MS = 15000;   // резервный таймер, если длительность видео неизвестна
+
+  /* ---------- ЭЛЕМЕНТЫ ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var videoWelcome = $('videoWelcome'), videoSuccess = $('videoSuccess'), videoOops = $('videoOops');
+  var elCounter = $('counter'), elBar = $('bar'), elQuestion = $('question'), elAnswers = $('answers');
+  var elMessage = $('message'), elHint = $('hint'), elPanel = $('panel');
+  var elStart = $('start'), elFinal = $('final'), elCatStage = $('catStage');
+  var pillName = $('pillName'), pillScore = $('pillScore');
+
+  /* ---------- СОСТОЯНИЕ ---------- */
+  var studentName = '';
+  var started = false;
+  var current = 0;
+  var score = 0;            // правильные ответы с первой попытки
+  var mistakes = [];        // mistakes[i] = true, если в вопросе i была хотя бы одна ошибка
+  var isLocked = false;
+  var runId = 0;            // «поколение» игры: отсекает устаревшие события и таймеры
+  var timers = [];
+  var scoredFor = -1;
+
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearAllTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  /* ---------- БЛОКИРОВКА ---------- */
+  function lockInterface() {
+    isLocked = true;
+    var b = elAnswers.querySelectorAll('button');
+    for (var i = 0; i < b.length; i++) b[i].disabled = true;
+  }
+  function unlockInterface() {
+    isLocked = false;
+    var b = elAnswers.querySelectorAll('button');
+    for (var i = 0; i < b.length; i++) { b[i].disabled = false; b[i].classList.remove('correct', 'wrong'); }
+  }
+
+  /* ---------- ВИДЕО ---------- */
+  function safePlay(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function showWelcome() { try { videoWelcome.currentTime = 0; } catch (e) {} safePlay(videoWelcome); }
+  function hideReaction(v) {
+    v.onended = null; v.onerror = null; v.onplaying = null;
+    try { v.pause(); } catch (e) {}
+    v.classList.remove('show');
+    try { v.currentTime = 0; } catch (e) {}
+  }
+  function stopReactions() { hideReaction(videoSuccess); hideReaction(videoOops); }
+
+  function playReaction(video, fallbackMs, onDone) {
+    var myRun = runId, finished = false;
+    function finish() {
+      if (finished || myRun !== runId) return;
+      finished = true;
+      hideReaction(video);
+      showWelcome();
+      onDone();
+    }
+    stopReactions();
+    try { video.currentTime = 0; } catch (e) {}
+    video.onended = finish;
+    video.onerror = function () { later(finish, 300); };
+    video.onplaying = function () { if (myRun === runId && !finished) video.classList.add('show'); };
+    var d = video.duration;
+    later(finish, (isFinite(d) && d > 0) ? d * 1000 + 2500 : fallbackMs);
+    try {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { later(finish, 300); });
+    } catch (e) { later(finish, 300); }
+  }
+
+  /* ---------- ОТРИСОВКА ---------- */
+  function renderScore() {
+    pillName.textContent = studentName;
+    pillScore.textContent = '★ ' + score + '/' + TOTAL;
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[current];
+    elCounter.textContent = 'Question ' + (current + 1) + ' sur ' + TOTAL;
+    elBar.style.width = (current / TOTAL * 100) + '%';
+    elQuestion.textContent = q.question;
+    elMessage.textContent = ''; elMessage.classList.remove('show');
+    elHint.textContent = '';
+    elAnswers.innerHTML = '';
+    var letters = ['a', 'b', 'c', 'd'];
+    q.answers.forEach(function (text, index) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'answer';
+      b.textContent = letters[index] + ') ' + text;
+      b.addEventListener('click', function () { onAnswer(index, b); });
+      elAnswers.appendChild(b);
+    });
+    unlockInterface();
+  }
+
+  /* ---------- ФИНАЛ ---------- */
+  var catVideoState = {};   // для каждой кошки: 'ok' | 'none'
+
+  function tryCatVideo(wrapId, baseName) {
+    var wrap = $(wrapId);
+    var old = wrap.querySelector('video'); if (old) { try { old.pause(); } catch (e) {} old.remove(); }
+    if (catVideoState[wrapId] === 'none') return;
+    var names = [baseName, baseName + '.MP4', baseName.replace('.mp4', '.MP4')];
+    var i = 0;
+    var v = document.createElement('video');
+    v.playsInline = true; v.preload = 'auto'; v.style.display = 'none';
+    function next() {
+      if (i >= names.length) { catVideoState[wrapId] = 'none'; v.remove(); return; }
+      v.src = names[i++];
+    }
+    v.addEventListener('error', next);
+    v.addEventListener('loadeddata', function () {
+      catVideoState[wrapId] = 'ok';
+      var svg = wrap.querySelector('svg'); if (svg) svg.style.display = 'none';
+      v.style.display = 'block';
+      safePlay(v);
+    });
+    wrap.appendChild(v);
+    next();
+  }
+
+  function showFinal() {
+    var wrong = TOTAL - score;
+    var good = score > wrong;                       // больше правильных с 1-й попытки — хорошая кошка
+    $('verdict').textContent = good ? 'Très bien' : 'Courage !';
+    $('who').textContent = good ? ('Bravo, ' + studentName + ' !') : ('Ne pleure pas, ' + studentName + '…');
+    $('stats').textContent = good
+      ? ('Tu as eu ' + score + ' bonnes réponses du premier coup sur ' + TOTAL + '.')
+      : ('Tu as eu ' + score + ' bonne' + (score > 1 ? 's' : '') + ' réponse' + (score > 1 ? 's' : '') + ' du premier coup sur ' + TOTAL + '. Relis la leçon et réessaie !');
+    var list = [];
+    mistakes.forEach(function (m, i) { if (m) list.push(i + 1); });
+    $('review').textContent = list.length ? ('À revoir : question' + (list.length > 1 ? 's' : '') + ' ' + list.join(', ')) : 'Aucune erreur, parfait !';
+    $('btnAgain').textContent = good ? 'Rejouer' : 'Réessayer';
+    elFinal.classList.toggle('good', good);
+    elFinal.classList.toggle('bad', !good);
+    elFinal.classList.add('show');
+    elPanel.style.visibility = 'hidden';
+    // перезапуск анимации кошки
+    elCatStage.classList.remove('play'); void elCatStage.offsetWidth; elCatStage.classList.add('play');
+    // если рядом лежит своё видео с кошкой — используем его вместо рисунка
+    tryCatVideo('catGood', 'kotik_super.mp4');
+    tryCatVideo('catBad', 'kotik_grust.mp4');
+  }
+  function hideFinal() {
+    elFinal.classList.remove('show', 'good', 'bad');
+    elCatStage.classList.remove('play');
+    elPanel.style.visibility = '';
+    ['catGood', 'catBad'].forEach(function (id) {
+      var v = $(id).querySelector('video'); if (v) { try { v.pause(); } catch (e) {} }
+    });
+  }
+
+  /* ---------- ОТВЕТ ---------- */
+  function onAnswer(index, btn) {
+    if (isLocked) return;
+    lockInterface();
+    var q = QUESTIONS[current];
+    var qIndex = current;
+
+    if (index === q.correctIndex) {
+      btn.classList.add('correct');
+      if (scoredFor !== qIndex) {
+        scoredFor = qIndex;
+        if (!mistakes[qIndex]) score++;      // звезда только за ответ с первой попытки
+        renderScore();
+      }
+      elBar.style.width = ((qIndex + 1) / TOTAL * 100) + '%';
+      playReaction(videoSuccess, FALLBACK_DEFAULT_MS, function () {
+        if (current !== qIndex) return;
+        current++;
+        if (current >= TOTAL) { showFinal(); }
+        else { renderQuestion(); }
+        unlockInterface();
+      });
+    } else {
+      mistakes[qIndex] = true;
+      btn.classList.add('wrong');
+      elMessage.textContent = 'Oups ! Essaie encore !';
+      elMessage.classList.add('show');
+      elHint.textContent = 'Indice : ' + q.hint;
+      playReaction(videoOops, FALLBACK_DEFAULT_MS, function () {
+        elMessage.classList.remove('show');
+        elMessage.textContent = '';
+        unlockInterface();                  // тот же вопрос, повторная попытка (подсказка остаётся)
+      });
+    }
+  }
+
+  /* ---------- ПЕРЕЗАПУСК ---------- */
+  function restart() {
+    runId++;
+    clearAllTimers();
+    stopReactions();
+    current = 0; score = 0; scoredFor = -1; mistakes = [];
+    hideFinal();
+    renderScore();
+    renderQuestion();
+    unlockInterface();
+    showWelcome();
+  }
+
+  /* ---------- СТАРТ: имя ученицы ---------- */
+  $('startForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('nameInput').value.replace(/\s+/g, ' ').trim();
+    if (!name) { $('nameErr').textContent = 'Écris ton prénom, s’il te plaît 🙂'; $('nameInput').focus(); return; }
+    studentName = name;
+    started = true;
+    $('nameErr').textContent = '';
+    elStart.classList.remove('show');
+    restart();
+    safePlay(videoWelcome);
+  });
+  $('btnRestart').addEventListener('click', function () { if (started) restart(); });
+  $('btnAgain').addEventListener('click', function () { if (started) restart(); });
+
+  document.addEventListener('pointerdown', function () { safePlay(videoWelcome); }, { once: true });
+
+  window.__quiz = { state: function () { return { current: current, score: score, isLocked: isLocked, runId: runId, started: started, total: TOTAL }; } };
+
+  /* ---------- ЛЕТАЮЩИЕ КОРОНЫ И БАНТИКИ ---------- */
+  (function () {
+    var box = $('floaters');
+    var CROWN = '<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 40 L2 12 L18 24 L32 6 L46 24 L62 12 L58 40 Z" fill="#ffd27a" stroke="#e8a13a" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="38" width="52" height="7" rx="3" fill="#ffb347" stroke="#e8a13a" stroke-width="2"/><circle cx="2" cy="12" r="3.5" fill="#ff6fae"/><circle cx="32" cy="6" r="4" fill="#ff6fae"/><circle cx="62" cy="12" r="3.5" fill="#ff6fae"/><circle cx="32" cy="30" r="3.5" fill="#fff"/></svg>';
+    var BOW = '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 22 C20 4 2 2 3 20 C4 36 22 38 32 22 Z" fill="#ff6fae" stroke="#d6337f" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 22 C44 4 62 2 61 20 C60 36 42 38 32 22 Z" fill="#ff6fae" stroke="#d6337f" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 22 L20 40 M32 22 L44 40" stroke="#d6337f" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="22" r="6.5" fill="#ff9ccb" stroke="#d6337f" stroke-width="2.5"/></svg>';
+    var COUNT = window.innerWidth < 700 ? 9 : 16;
+    for (var i = 0; i < COUNT; i++) {
+      var el = document.createElement('div');
+      el.className = 'floater';
+      el.innerHTML = (i % 2 === 0) ? CROWN : BOW;
+      var size = 26 + Math.random() * 30;
+      el.style.width = size + 'px';
+      el.style.height = (size * 0.72) + 'px';
+      el.style.left = (Math.random() * 94) + '%';
+      el.style.animationDuration = (11 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 20) + 's';
+      el.style.setProperty('--dx', ((Math.random() * 80) - 40) + 'px');
+      el.style.setProperty('--r0', ((Math.random() * 50) - 25) + 'deg');
+      box.appendChild(el);
+    }
+  })();
+
+  // подготовим стартовое состояние (панель скрыта под стартовым экраном)
+  renderScore();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
